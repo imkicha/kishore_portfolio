@@ -1,0 +1,368 @@
+﻿import { m } from 'framer-motion'
+import {
+  ArrowUpRight,
+  Target,
+  Lightbulb,
+  Cpu,
+  TrendingUp,
+  ImageIcon,
+  CheckCircle2
+} from 'lucide-react'
+import SectionHeader from '../components/SectionHeader.jsx'
+import LiveLink from '../components/LiveLink.jsx'
+import InteractivePreview from '../components/InteractivePreview.jsx'
+import YosaiPreview from './projects/YosaiPreview.jsx'
+import BookingPreview from './projects/BookingPreview.jsx'
+import PokishamPreview from './projects/PokishamPreview.jsx'
+import TimepaqPreview from './projects/TimepaqPreview.jsx'
+
+const projects = [
+  {
+    n: '01',
+    name: 'Pokisham',
+    tagline: 'A handcrafted gifts marketplace built for delight.',
+    sector: 'E-commerce · Handcrafted gifts',
+    year: '2024',
+    liveUrl: 'https://www.pokisham.com',
+    liveLabel: 'pokisham.com',
+    accent: 'from-primary via-accent to-secondary',
+    glow: 'from-primary/30 via-accent/20 to-transparent',
+    PreviewComponent: PokishamPreview,
+    features: [
+      'Auth & Cart',
+      'Razorpay Checkout',
+      'Admin Product Manager',
+      'Cloudinary Media',
+      'SEO Optimized'
+    ],
+    problem:
+      'Independent artisans were selling handcrafted gifts across scattered Instagram pages and WhatsApp catalogs — no unified storefront, no secure checkout, no inventory control.',
+    solution:
+      'Built a full-stack marketplace with React, Node and MongoDB: responsive shop UI, image management via Cloudinary, Razorpay checkout, and an admin panel to manage products, orders and inventory in one place.',
+    technologies: [
+      'React',
+      'JavaScript',
+      'Bootstrap',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'Mongoose',
+      'Cloudinary',
+      'Razorpay',
+      'Axios'
+    ],
+    results: [
+      { kpi: '100%', label: 'mobile responsive' },
+      { kpi: '<2s',  label: 'time-to-interactive' },
+      { kpi: 'Live', label: 'on pokisham.com' }
+    ],
+    screenshots: ['Storefront', 'Product detail', 'Cart & checkout', 'Admin panel']
+  },
+  {
+    n: '02',
+    name: 'Yosai Marketplace',
+    tagline: 'A multi-vendor commerce platform built for scale.',
+    sector: 'E-commerce · Multi-vendor',
+    year: '2025',
+    accent: 'from-primary via-secondary to-accent',
+    glow: 'from-primary/30 via-secondary/20 to-transparent',
+    PreviewComponent: YosaiPreview,
+    features: [
+      'Multi-Vendor System',
+      'Wallet Management',
+      'Commission Engine',
+      'Shiprocket Integration',
+      'Admin Dashboard'
+    ],
+    problem:
+      'The team was running 80+ vendors across spreadsheets, manual payouts, and disconnected logistics. Conversion was slipping; ops was burning out.',
+    solution:
+      'Designed a unified vendor portal + admin dashboard with a wallet-based commission engine, automated payouts, and live Shiprocket integration. Built for 10× growth on day one.',
+    technologies: [
+      'React',
+      'Next.js',
+      'Node.js',
+      'PostgreSQL',
+      'Redis',
+      'Razorpay',
+      'Shiprocket',
+      'AWS'
+    ],
+    results: [
+      { kpi: '+38%', label: 'conversion lift' },
+      { kpi: '4.2M', label: 'monthly GMV (₹)' },
+      { kpi: '12h', label: 'ops time saved / wk' }
+    ],
+    screenshots: ['Vendor onboarding', 'Wallet & payouts', 'Order pipeline', 'Commission rules']
+  },
+  {
+    n: '03',
+    name: 'Timepaq',
+    tagline: 'A multi-tenant workforce attendance platform.',
+    sector: 'B2B SaaS · HR Tech',
+    year: '2025',
+    liveUrl: 'https://timepaq.app',
+    liveLabel: 'timepaq.app',
+    accent: 'from-secondary via-primary to-accent',
+    glow: 'from-secondary/30 via-primary/20 to-transparent',
+    PreviewComponent: TimepaqPreview,
+    features: [
+      'Multi-Tenant Architecture',
+      'Attendance & Punch-window',
+      'Leave Management',
+      'Role-based Access',
+      'Reports & Dashboard'
+    ],
+    problem:
+      'Small and mid-size businesses were juggling spreadsheets, biometric devices and WhatsApp chats to track attendance and approve leaves. No single SaaS handled multiple tenants under one roof — or let admins reconfigure rules on the fly.',
+    solution:
+      'Shipped a multi-tenant SaaS with a three-layer access model (Platform Admin · Tenant Admin · Employee), a configurable punch-window per client, leave workflows, and a realtime dashboard with date-range reports. One codebase, many businesses.',
+    technologies: [
+      'React',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'JWT',
+      'Tailwind',
+      'Multi-tenant',
+      'REST APIs'
+    ],
+    results: [
+      { kpi: 'Live',  label: 'on timepaq.app' },
+      { kpi: 'N',     label: 'tenants per instance' },
+      { kpi: '3',     label: 'role tiers' }
+    ],
+    screenshots: ['Tenant dashboard', 'Attendance log', 'Leave workflow', 'Reports & exports']
+  },
+  {
+    n: '04',
+    name: 'Appointment Booking System',
+    tagline: 'A frictionless booking flow for service businesses.',
+    sector: 'SaaS · Healthcare',
+    year: '2024',
+    accent: 'from-accent via-primary to-secondary',
+    glow: 'from-accent/30 via-primary/20 to-transparent',
+    PreviewComponent: BookingPreview,
+    features: ['Slot Management', 'Notifications', 'Calendar Integration'],
+    problem:
+      'Clinics were juggling WhatsApp messages, phone calls, and a Google Sheet to manage bookings. No-shows were near 30% and double-bookings were common.',
+    solution:
+      'Shipped a booking platform with intelligent slot engine, two-way Google Calendar sync, and SMS + email notification flows. Reduced no-shows by automating reminders.',
+    technologies: [
+      'React',
+      'Next.js',
+      'Node.js',
+      'PostgreSQL',
+      'Twilio',
+      'Google Calendar API',
+      'Stripe',
+      'Vercel'
+    ],
+    results: [
+      { kpi: '-62%', label: 'no-show rate' },
+      { kpi: '6',    label: 'clinics live' },
+      { kpi: '<2s',  label: 'booking time' }
+    ],
+    screenshots: ['Booking flow', 'Calendar grid', 'Notifications', 'Admin overview']
+  }
+]
+
+function FeaturePill({ children }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.04] border border-white/[0.07] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white/70">
+      <span className="h-1 w-1 rounded-full bg-gradient-to-r from-primary to-secondary" />
+      {children}
+    </span>
+  )
+}
+
+function CaseStudy({ project, index }) {
+  const flip = index % 2 === 1
+  const Preview = project.PreviewComponent
+
+  return (
+    <m.article
+      initial={{ opacity: 0, y: 60 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-100px' }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      className="relative"
+    >
+      {/* Glow background */}
+      <div
+        className={`pointer-events-none absolute inset-0 -z-10 rounded-[40px] bg-gradient-to-br ${project.glow} opacity-30 blur-3xl`}
+      />
+
+      {/* Header strip */}
+      <div className="mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <span
+            className={`inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-gradient-to-br ${project.accent} p-[1px]`}
+          >
+            <span className="flex h-full w-full items-center justify-center rounded-[15px] bg-bg font-mono text-sm font-bold text-white">
+              {project.n}
+            </span>
+          </span>
+          <div>
+            <div className="font-mono text-[10px] uppercase tracking-widest text-white/40">
+              {project.sector} · {project.year}
+            </div>
+            <h3 className="font-display text-2xl md:text-3xl font-semibold text-white mt-1">
+              {project.name}
+            </h3>
+          </div>
+        </div>
+        {project.liveUrl ? (
+          <LiveLink href={project.liveUrl} label={project.liveLabel || 'visit site'} />
+        ) : (
+          <a
+            href="#contact"
+            className="hidden md:inline-flex items-center gap-1.5 text-sm text-white/60 hover:text-white transition-colors"
+          >
+            Inquire about a similar build <ArrowUpRight size={14} />
+          </a>
+        )}
+      </div>
+
+      {/* Bento grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5">
+        {/* Tagline & features */}
+        <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''} flex flex-col gap-5`}>
+          <div className="rounded-3xl glass p-6 md:p-8 gradient-border">
+            <p className="font-display text-2xl md:text-3xl leading-snug text-white">
+              {project.tagline}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {project.features.map((f) => (
+                <FeaturePill key={f}>{f}</FeaturePill>
+              ))}
+            </div>
+          </div>
+
+          {/* Problem + Solution */}
+          <div className="grid sm:grid-cols-2 gap-4 md:gap-5">
+            <div className="rounded-3xl glass p-6 flex flex-col gap-3 relative overflow-hidden">
+              <div className="absolute -top-12 -right-12 h-32 w-32 rounded-full bg-red-500/10 blur-3xl" />
+              <div className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-white/50">
+                <Target size={12} className="text-red-400" /> Problem
+              </div>
+              <p className="text-sm leading-relaxed text-white/70">
+                {project.problem}
+              </p>
+            </div>
+            <div className="rounded-3xl glass p-6 flex flex-col gap-3 relative overflow-hidden">
+              <div className="absolute -top-12 -right-12 h-32 w-32 rounded-full bg-emerald-500/10 blur-3xl" />
+              <div className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-white/50">
+                <Lightbulb size={12} className="text-emerald-400" /> Solution
+              </div>
+              <p className="text-sm leading-relaxed text-white/70">
+                {project.solution}
+              </p>
+            </div>
+          </div>
+
+          {/* Tech */}
+          <div className="rounded-3xl glass p-6 flex flex-col gap-4">
+            <div className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-white/50">
+              <Cpu size={12} className="text-secondary" /> Technologies
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {project.technologies.map((t) => (
+                <span
+                  key={t}
+                  className="inline-flex items-center rounded-lg bg-white/[0.04] border border-white/[0.06] px-2.5 py-1 font-mono text-[11px] text-white/80"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Animated preview + results */}
+        <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''} flex flex-col gap-5`}>
+          <InteractivePreview className="rounded-3xl">
+            <div className="rounded-3xl glass p-3 md:p-4 relative overflow-hidden gradient-border">
+              <div className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+              <Preview />
+            </div>
+          </InteractivePreview>
+
+          {/* Results */}
+          <div className="rounded-3xl glass p-6 relative overflow-hidden">
+            <div className="absolute -bottom-12 -right-12 h-40 w-40 rounded-full bg-gradient-to-br from-primary/20 to-transparent blur-3xl" />
+            <div className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-white/50 mb-5">
+              <TrendingUp size={12} className="text-accent" /> Results
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              {project.results.map((r) => (
+                <div key={r.label} className="text-left">
+                  <div className="font-display text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-white/60">
+                    {r.kpi}
+                  </div>
+                  <div className="mt-1 text-[10px] font-mono uppercase tracking-wider text-white/50">
+                    {r.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Screenshots index */}
+          <div className="rounded-3xl glass p-6">
+            <div className="flex items-center justify-between mb-4">
+              <div className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-white/50">
+                <ImageIcon size={12} className="text-primary-400" /> Screens
+              </div>
+              <span className="font-mono text-[10px] text-white/40">
+                {project.screenshots.length} captures
+              </span>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              {project.screenshots.map((s, i) => (
+                <div
+                  key={s}
+                  className="flex items-center justify-between rounded-lg bg-white/[0.02] border border-white/[0.04] px-3 py-2"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <CheckCircle2 size={12} className="text-emerald-400" />
+                    <span className="text-xs text-white/75">{s}</span>
+                  </div>
+                  <span className="font-mono text-[10px] text-white/30">
+                    0{i + 1}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </m.article>
+  )
+}
+
+export default function Projects() {
+  return (
+    <section id="work" className="section-pad relative">
+      <div className="container-x flex flex-col gap-20">
+        <SectionHeader
+          eyebrow="Selected work"
+          title={
+            <>
+              Case studies, not
+              <br />
+              <span className="gradient-text">screenshots.</span>
+            </>
+          }
+          description="Four deep dives into recent work — the problem, the architecture, and what shipped."
+        />
+
+        <div className="flex flex-col gap-28">
+          {projects.map((p, i) => (
+            <CaseStudy key={p.name} project={p} index={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
