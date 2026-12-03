@@ -19,7 +19,7 @@ function StatCard({ s, inView, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: index * 0.08 }}
-      className="group relative overflow-hidden rounded-3xl glass glass-hover p-6 md:p-8 gradient-border"
+      className="group relative overflow-hidden rounded-3xl glass glass-hover p-5 sm:p-6 md:p-8 gradient-border"
     >
       <div className={`pointer-events-none absolute -top-20 -right-20 h-48 w-48 rounded-full bg-gradient-to-br ${s.tone} blur-3xl opacity-60 transition-opacity duration-500 group-hover:opacity-100`} />
       <div className="relative flex flex-col gap-6">
@@ -32,7 +32,7 @@ function StatCard({ s, inView, index }) {
           </span>
         </div>
         <div>
-          <div className="font-display text-5xl md:text-6xl font-bold tracking-tight text-white">
+          <div className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">
             {count}
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
               {s.suffix}
@@ -60,8 +60,8 @@ export default function Trust() {
 
         {/* trust marquee */}
         <div className="mt-20 relative overflow-hidden">
-          <div className="absolute left-0 top-0 bottom-0 w-32 z-10 bg-gradient-to-r from-bg to-transparent" />
-          <div className="absolute right-0 top-0 bottom-0 w-32 z-10 bg-gradient-to-l from-bg to-transparent" />
+          <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-32 z-10 bg-gradient-to-r from-bg to-transparent" />
+          <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-32 z-10 bg-gradient-to-l from-bg to-transparent" />
           <div className="marquee-track gap-10 font-display text-2xl md:text-3xl font-semibold text-white/30">
             {Array.from({ length: 2 }).flatMap((_, k) =>
               ['Marketplaces', '·', 'SaaS dashboards', '·', 'Booking systems', '·', 'Internal tools', '·', 'Payments', '·', 'Realtime apps', '·'].map(

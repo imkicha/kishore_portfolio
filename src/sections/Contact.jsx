@@ -1,5 +1,5 @@
 ﻿import { m } from 'framer-motion'
-import { Mail, ArrowUpRight, Calendar, Sparkles } from 'lucide-react'
+import { Mail, ArrowUpRight, Calendar, Sparkles, Download } from 'lucide-react'
 
 export default function Contact() {
   return (
@@ -10,7 +10,7 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[40px] glass p-10 md:p-16 lg:p-24 gradient-border"
+          className="relative overflow-hidden rounded-[28px] sm:rounded-[40px] glass p-7 sm:p-10 md:p-16 lg:p-24 gradient-border"
         >
           {/* Mesh background */}
           <div className="pointer-events-none absolute inset-0">
@@ -50,10 +50,10 @@ export default function Contact() {
               and next steps.
             </p>
 
-            <div className="mt-12 flex flex-col sm:flex-row items-center gap-3">
+            <div className="mt-12 flex w-full max-w-md flex-col sm:flex-row sm:w-auto sm:max-w-none items-stretch sm:items-center gap-3">
               <a
-                href="mailto:hello@kishore.dev"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-bg transition-all hover:scale-[1.03] hover:shadow-glow"
+                href="mailto:kishorenishaanth.work@gmail.com"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-bg transition-all hover:scale-[1.03] hover:shadow-glow"
               >
                 <Mail size={16} />
                 Start the conversation
@@ -63,8 +63,10 @@ export default function Contact() {
                 />
               </a>
               <a
-                href="#"
-                className="inline-flex items-center gap-2.5 rounded-full glass glass-hover px-7 py-3.5 text-sm font-semibold text-white"
+                href="https://wa.me/918682821273?text=Hi%20Kishore%2C%20I%27d%20like%20to%20book%20a%2030-min%20intro%20call"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 rounded-full glass glass-hover px-7 py-3.5 text-sm font-semibold text-white"
               >
                 <Calendar size={16} />
                 Book a 30-min intro call
@@ -74,23 +76,52 @@ export default function Contact() {
             {/* contact channels */}
             <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-2xl">
               {[
-                { label: 'Email',    value: 'hello@kishore.dev',    tone: 'text-primary-400' },
+                { label: 'Email',    value: 'kishorenishaanth.work@gmail.com', tone: 'text-primary-400' },
                 { label: 'Response', value: 'Within 24 hours',      tone: 'text-secondary-400' },
                 { label: 'Based in', value: 'Bengaluru · Remote',   tone: 'text-accent-400' }
               ].map((c) => (
                 <div
                   key={c.label}
-                  className="rounded-2xl glass p-4 text-left"
+                  className="min-w-0 rounded-2xl glass p-4 text-left"
                 >
                   <div className="font-mono text-[10px] uppercase tracking-widest text-white/40">
                     {c.label}
                   </div>
-                  <div className={`mt-1.5 text-sm font-semibold ${c.tone}`}>
+                  <div className={`mt-1.5 text-sm font-semibold leading-snug break-words ${c.tone}`}>
                     {c.value}
                   </div>
                 </div>
               ))}
             </div>
+
+            {/* Visiting card */}
+            <m.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.15 }}
+              className="mt-14 flex w-full flex-col items-center"
+            >
+              {/* Animated download button */}
+              <m.a
+                href="/KN_visiting_card.jpeg"
+                download="Kishore-Nishaanth-visiting-card.jpeg"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full glass glass-hover px-6 py-3 text-sm font-semibold text-white"
+              >
+                {/* sweeping shine on hover */}
+                <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                <m.span
+                  animate={{ y: [0, 3, 0] }}
+                  transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+                  className="text-secondary-400 group-hover:text-secondary-300"
+                >
+                  <Download size={16} />
+                </m.span>
+                Download visiting card
+              </m.a>
+            </m.div>
 
             <div className="mt-10 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-white/40">
               <Sparkles size={12} className="text-accent" />

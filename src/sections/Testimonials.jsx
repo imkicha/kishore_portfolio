@@ -58,7 +58,7 @@ export default function Testimonials() {
         />
 
         <div className="relative mx-auto w-full max-w-4xl">
-          <div className="relative overflow-hidden rounded-3xl glass p-8 md:p-14 min-h-[340px]">
+          <div className="relative overflow-hidden rounded-3xl glass p-6 sm:p-8 md:p-14 min-h-[300px] sm:min-h-[340px]">
             {/* Decorative quote */}
             <Quote
               className="absolute -top-2 left-6 md:left-12 text-white/[0.04]"
@@ -73,7 +73,7 @@ export default function Testimonials() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -30 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="relative flex flex-col gap-8"
+                className="relative flex flex-col gap-6 sm:gap-8"
               >
                 <div className="flex gap-1">
                   {Array.from({ length: 5 }).map((_, i) => (

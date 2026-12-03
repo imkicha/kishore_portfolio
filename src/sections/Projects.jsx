@@ -6,15 +6,20 @@ import {
   Cpu,
   TrendingUp,
   ImageIcon,
-  CheckCircle2
+  CheckCircle2,
+  Globe
 } from 'lucide-react'
 import SectionHeader from '../components/SectionHeader.jsx'
 import LiveLink from '../components/LiveLink.jsx'
+import LiveActions from '../components/LiveActions.jsx'
+import { slugify } from './workItems.js'
 import InteractivePreview from '../components/InteractivePreview.jsx'
 import YosaiPreview from './projects/YosaiPreview.jsx'
-import BookingPreview from './projects/BookingPreview.jsx'
+import AmuthamPreview from './projects/AmuthamPreview.jsx'
 import PokishamPreview from './projects/PokishamPreview.jsx'
+import OccasiaPreview from './projects/OccasiaPreview.jsx'
 import TimepaqPreview from './projects/TimepaqPreview.jsx'
+import BillingPreview from './projects/BillingPreview.jsx'
 
 const projects = [
   {
@@ -60,10 +65,94 @@ const projects = [
   },
   {
     n: '02',
+    name: 'Occasia',
+    tagline: 'A no-code studio for luxury digital invitations.',
+    sector: 'Multi-tenant SaaS · Events',
+    year: '2025',
+    liveUrl: 'https://occasia.pokisham.com/',
+    liveLabel: 'occasia.pokisham.com',
+    accent: 'from-secondary via-primary to-accent',
+    glow: 'from-secondary/30 via-primary/20 to-transparent',
+    PreviewComponent: OccasiaPreview,
+    features: [
+      'No-Code Visual Editor',
+      'Theme Engine',
+      'Multi-Tenant',
+      'Subscription & Credits',
+      'SEO Optimized'
+    ],
+    problem:
+      'Creating premium digital invitations meant hiring designers or wrestling with generic templates — hosts had no way to build cinematic, on-brand invites themselves, and there was no platform to monetize luxury templates at scale.',
+    solution:
+      'Built a production-ready multi-tenant SaaS with a no-code visual editor and reusable section architecture, a theme engine driving cinematic interactive experiences, admin-controlled subscription & credit management, secure publishing workflows, responsive dashboards and SEO — so anyone can design and publish luxury invitations without code.',
+    technologies: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'Tailwind CSS'
+    ],
+    results: [
+      { kpi: 'No-code', label: 'visual editor' },
+      { kpi: 'Multi-tenant', label: 'architecture' },
+      { kpi: 'Theme', label: 'engine' }
+    ],
+    screenshots: ['Visual editor', 'Theme gallery', 'Invitation preview', 'Admin & credits']
+  },
+  {
+    n: '03',
+    name: 'Billing & Inventory SaaS',
+    tagline: 'Multi-tenant POS, billing & inventory for retail.',
+    sector: 'B2B SaaS · Retail / POS',
+    year: '2025',
+    liveUrl: 'https://billing.pokisham.com',
+    liveLabel: 'billing.pokisham.com',
+    accent: 'from-secondary via-accent to-primary',
+    glow: 'from-secondary/30 via-accent/20 to-transparent',
+    PreviewComponent: BillingPreview,
+    features: [
+      'Multi-Tenant',
+      'POS / Billing',
+      'Inventory & Stock',
+      'Shopify + WooCommerce Sync',
+      'Tamil (i18n)'
+    ],
+    problem:
+      'Retail shops — mobile stores, bakeries, hardware, supermarkets, medical — were running billing and stock on paper and spreadsheets, with no way to manage multiple outlets under one system or keep their online store in sync.',
+    solution:
+      'Built a multi-tenant SaaS with self-service onboarding and a Super Admin: fast POS billing (barcode, cash/card/UPI/credit), inventory with low-stock alerts, customer ledgers, suppliers, purchases, expenses and reports, subscription plans with feature-gating, two-way Shopify + WooCommerce sync, and full EN/தமிழ் localization down to printed bills.',
+    technologies: [
+      'React',
+      'Vite',
+      'React Query',
+      'Zustand',
+      'Tailwind',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'JWT',
+      'Shopify API',
+      'WooCommerce',
+      'nginx',
+      'PM2'
+    ],
+    results: [
+      { kpi: 'Live',     label: 'billing.pokisham.com' },
+      { kpi: '2-way',    label: 'Shopify + Woo sync' },
+      { kpi: 'EN·தமிழ்', label: 'bilingual UI + bills' }
+    ],
+    screenshots: ['POS billing', 'Inventory & stock', 'Bill templates', 'Channel sync']
+  },
+  {
+    n: '04',
     name: 'Yosai Marketplace',
     tagline: 'A multi-vendor commerce platform built for scale.',
     sector: 'E-commerce · Multi-vendor',
     year: '2025',
+    liveUrl: 'http://136.185.19.6:81/',
+    liveLabel: 'live demo',
     accent: 'from-primary via-secondary to-accent',
     glow: 'from-primary/30 via-secondary/20 to-transparent',
     PreviewComponent: YosaiPreview,
@@ -96,7 +185,7 @@ const projects = [
     screenshots: ['Vendor onboarding', 'Wallet & payouts', 'Order pipeline', 'Commission rules']
   },
   {
-    n: '03',
+    n: '05',
     name: 'Timepaq',
     tagline: 'A multi-tenant workforce attendance platform.',
     sector: 'B2B SaaS · HR Tech',
@@ -135,35 +224,47 @@ const projects = [
     screenshots: ['Tenant dashboard', 'Attendance log', 'Leave workflow', 'Reports & exports']
   },
   {
-    n: '04',
-    name: 'Appointment Booking System',
-    tagline: 'A frictionless booking flow for service businesses.',
-    sector: 'SaaS · Healthcare',
-    year: '2024',
+    n: '06',
+    name: 'Amutham Dental Care',
+    tagline: 'A conversion-focused clinic website with online booking.',
+    sector: 'Healthcare · Dental Clinic',
+    year: '2025',
     accent: 'from-accent via-primary to-secondary',
     glow: 'from-accent/30 via-primary/20 to-transparent',
-    PreviewComponent: BookingPreview,
-    features: ['Slot Management', 'Notifications', 'Calendar Integration'],
+    liveUrl: 'https://www.amuthamdentalcare.com/',
+    liveLabel: 'live demo',
+    PreviewComponent: AmuthamPreview,
+    features: [
+      'Online Booking',
+      'Admin Dashboard',
+      'Live Google Reviews',
+      'YouTube Shorts Feed',
+      'WebP Pipeline'
+    ],
     problem:
-      'Clinics were juggling WhatsApp messages, phone calls, and a Google Sheet to manage bookings. No-shows were near 30% and double-bookings were common.',
+      'A dental clinic in Madurai relied on phone calls and walk-ins with no real online presence — no way to book appointments, showcase real patient results, or surface its 5.0★ reputation to new patients.',
     solution:
-      'Shipped a booking platform with intelligent slot engine, two-way Google Calendar sync, and SMS + email notification flows. Reduced no-shows by automating reminders.',
+      'Designed, built and deployed a full-stack clinic website: validated online booking with WhatsApp confirmation, a JWT-secured admin dashboard (search, filter, CSV export), live Google Reviews and YouTube Shorts integrations, and an animated, fully responsive UI — served on a single origin via nginx + pm2.',
     technologies: [
       'React',
-      'Next.js',
+      'Vite',
+      'Tailwind CSS',
+      'Framer Motion',
       'Node.js',
-      'PostgreSQL',
-      'Twilio',
-      'Google Calendar API',
-      'Stripe',
-      'Vercel'
+      'Express',
+      'MongoDB',
+      'Mongoose',
+      'JWT',
+      'nginx',
+      'pm2',
+      'Google Places API'
     ],
     results: [
-      { kpi: '-62%', label: 'no-show rate' },
-      { kpi: '6',    label: 'clinics live' },
-      { kpi: '<2s',  label: 'booking time' }
+      { kpi: '5.0★', label: '322 real reviews' },
+      { kpi: '~90%', label: 'image size cut' },
+      { kpi: 'Live', label: 'in production' }
     ],
-    screenshots: ['Booking flow', 'Calendar grid', 'Notifications', 'Admin overview']
+    screenshots: ['Home & booking', 'Admin dashboard', 'Pricing page', 'Reviews & gallery']
   }
 ]
 
@@ -182,11 +283,12 @@ function CaseStudy({ project, index }) {
 
   return (
     <m.article
+      id={`work-${slugify(project.name)}`}
       initial={{ opacity: 0, y: 60 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-100px' }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-      className="relative"
+      className="relative scroll-mt-28"
     >
       {/* Glow background */}
       <div
@@ -282,11 +384,36 @@ function CaseStudy({ project, index }) {
         {/* Animated preview + results */}
         <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''} flex flex-col gap-5`}>
           <InteractivePreview className="rounded-3xl">
-            <div className="rounded-3xl glass p-3 md:p-4 relative overflow-hidden gradient-border">
-              <div className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
-              <Preview />
-            </div>
+            {project.liveUrl ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open ${project.name} live site`}
+                className="group block rounded-3xl glass p-3 md:p-4 relative overflow-hidden gradient-border"
+              >
+                <div className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+                <Preview />
+                {/* Hover overlay — desktop affordance that the preview is clickable */}
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-3xl bg-bg/70 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-bg shadow-glow">
+                    <Globe size={15} /> Open live site
+                    <ArrowUpRight size={15} />
+                  </span>
+                </div>
+              </a>
+            ) : (
+              <div className="rounded-3xl glass p-3 md:p-4 relative overflow-hidden gradient-border">
+                <div className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+                <Preview />
+              </div>
+            )}
           </InteractivePreview>
+
+          {/* Multi-way live-demo access: Open · Copy link · QR (mobile-friendly) */}
+          {project.liveUrl && (
+            <LiveActions href={project.liveUrl} label={project.liveLabel || 'open site'} />
+          )}
 
           {/* Results */}
           <div className="rounded-3xl glass p-6 relative overflow-hidden">
@@ -344,7 +471,7 @@ function CaseStudy({ project, index }) {
 export default function Projects() {
   return (
     <section id="work" className="section-pad relative">
-      <div className="container-x flex flex-col gap-20">
+      <div className="container-x flex flex-col gap-14 sm:gap-20">
         <SectionHeader
           eyebrow="Selected work"
           title={
@@ -357,7 +484,7 @@ export default function Projects() {
           description="Four deep dives into recent work — the problem, the architecture, and what shipped."
         />
 
-        <div className="flex flex-col gap-28">
+        <div className="flex flex-col gap-16 sm:gap-28">
           {projects.map((p, i) => (
             <CaseStudy key={p.name} project={p} index={i} />
           ))}

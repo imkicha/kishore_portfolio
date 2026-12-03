@@ -6,28 +6,74 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
     <meta name="theme-color" content="#0A0A0A" />
 
-    <title>Kishore — Full Stack Developer · Crafting Premium Digital Products</title>
-    <meta name="description" content="Full-stack developer building production-grade marketplaces, dashboards & SaaS products with React, Node.js, and cloud infrastructure. Apple-grade craft, startup speed." />
-    <meta name="keywords" content="Full Stack Developer, React Developer, Node.js, MERN, SaaS Developer, Freelance Developer, Yosai Marketplace" />
+    <title>Kishore — Freelance Software Developer | React, Node.js &amp; SaaS</title>
+    <meta name="description" content="Kishore is a freelance software developer building production-grade marketplaces, dashboards & SaaS products with React, Node.js, and cloud infrastructure. Available for new freelance projects — Apple-grade craft, startup speed." />
+    <meta name="keywords" content="freelance software developer, freelance React developer, freelance Node.js developer, hire freelance developer, freelance SaaS developer, software engineer for hire, MERN developer" />
     <meta name="author" content="Kishore" />
+    <link rel="canonical" href="https://kishore.pokisham.com/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Kishore — Full Stack Developer" />
-    <meta property="og:description" content="Building premium digital products with React, Node.js, and modern cloud stacks." />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:url" content="https://kishore.pokisham.com/" />
+    <meta property="og:title" content="Kishore — Freelance Software Developer" />
+    <meta property="og:description" content="Freelance software developer building premium marketplaces, dashboards & SaaS products with React, Node.js, and modern cloud stacks. Available for new projects." />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Kishore — Full Stack Developer" />
-    <meta name="twitter:description" content="Building premium digital products with React, Node.js, and modern cloud stacks." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Kishore — Freelance Software Developer" />
+    <meta name="twitter:description" content="Freelance software developer building premium marketplaces, dashboards & SaaS products with React, Node.js, and modern cloud stacks." />
 
-    <!-- Critical resource hints -->
-    <link rel="preload" as="image" href="/kishore_profile.jpg" fetchpriority="high" />
+    <!-- Structured data: ProfessionalService + Person -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://kishore.pokisham.com/#kishore",
+          "name": "Kishore",
+          "url": "https://kishore.pokisham.com/",
+          "image": "https://kishore.pokisham.com/kishore_profile.jpg",
+          "jobTitle": "Freelance Software Developer",
+          "knowsAbout": ["React", "Node.js", "Next.js", "TypeScript", "PostgreSQL", "AWS", "SaaS development", "Web application development"],
+          "email": "mailto:kishorenishaanth.work@gmail.com",
+          "sameAs": [
+            "https://github.com/imkicha",
+            "https://www.linkedin.com/in/kishore-nishaanth-845502270"
+          ]
+        },
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://kishore.pokisham.com/#service",
+          "name": "Kishore — Freelance Software Development",
+          "url": "https://kishore.pokisham.com/",
+          "image": "https://kishore.pokisham.com/kishore_profile.jpg",
+          "description": "Freelance software developer building production-grade marketplaces, dashboards, and SaaS products with React, Node.js, and cloud infrastructure.",
+          "provider": { "@id": "https://kishore.pokisham.com/#kishore" },
+          "areaServed": "Worldwide",
+          "serviceType": ["Web application development", "SaaS development", "Frontend development", "Backend / API development"]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Critical resource hints. The hero is text-only, so no image is preloaded;
+         the portrait lives below the fold and loads lazily in <About>. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Load fonts off the critical render path: swap in once downloaded,
+         text renders immediately in the system fallback (display=swap). -->
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
   </head>
   <body>
     <div id="root"></div>

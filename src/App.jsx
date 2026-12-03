@@ -1,5 +1,6 @@
 import { useState, useEffect, lazy, Suspense } from 'react'
 import { LazyMotion, domAnimation, AnimatePresence } from 'framer-motion'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import LoadingScreen from './components/LoadingScreen.jsx'
 import CursorGlow from './components/CursorGlow.jsx'
 import Navbar from './components/Navbar.jsx'
@@ -15,20 +16,51 @@ const Skills = lazy(() => import('./sections/Skills.jsx'))
 const Process = lazy(() => import('./sections/Process.jsx'))
 const Testimonials = lazy(() => import('./sections/Testimonials.jsx'))
 const Contact = lazy(() => import('./sections/Contact.jsx'))
+const Pricing = lazy(() => import('./pages/Pricing.jsx'))
 
 const FallbackSpace = () => <div className="h-[60vh]" aria-hidden />
+
+function Home() {
+  return (
+    <main>
+      <Hero />
+      <Trust />
+      <Suspense fallback={<FallbackSpace />}>
+        <About />
+        <Projects />
+        <Skills />
+        <Process />
+        <Testimonials />
+        <Contact />
+      </Suspense>
+    </main>
+  )
+}
+
+// Reset scroll to top on route change (hash links on the home page are
+// untouched — those are native anchors, not router navigations).
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
 
 export default function App() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    // Hide loader once the document is interactive AND minimum brand-moment elapses
-    const minDelay = new Promise((r) => setTimeout(r, 650))
-    const ready =
-      document.readyState === 'complete'
+    // Reveal as soon as the DOM is parsed + a short brand-moment — NOT on
+    // window.load, which would wait for every image and font to finish.
+    const minDelay = new Promise((r) => setTimeout(r, 400))
+    const domReady =
+      document.readyState !== 'loading'
         ? Promise.resolve()
-        : new Promise((r) => window.addEventListener('load', r, { once: true }))
-    Promise.all([minDelay, ready]).then(() => setLoading(false))
+        : new Promise((r) =>
+            document.addEventListener('DOMContentLoaded', r, { once: true })
+          )
+    Promise.all([minDelay, domReady]).then(() => setLoading(false))
   }, [])
 
   useEffect(() => {
@@ -43,21 +75,21 @@ export default function App() {
 
       <CursorGlow />
       <BackgroundFX />
+      <ScrollToTop />
 
       <div className="relative z-10">
         <Navbar />
-        <main>
-          <Hero />
-          <Trust />
-          <Suspense fallback={<FallbackSpace />}>
-            <About />
-            <Projects />
-            <Skills />
-            <Process />
-            <Testimonials />
-            <Contact />
-          </Suspense>
-        </main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route
+            path="/pricingK"
+            element={
+              <Suspense fallback={<FallbackSpace />}>
+                <Pricing />
+              </Suspense>
+            }
+          />
+        </Routes>
         <Footer />
       </div>
     </LazyMotion>

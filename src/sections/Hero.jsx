@@ -21,12 +21,12 @@ const toneToClasses = {
 
 export default function Hero() {
   const typed = useTypewriter(
-    ['Full Stack Developer', 'React Engineer', 'Product Builder', 'API Architect'],
+    ['Software Engineer', 'React Engineer', 'Product Builder', 'API Architect'],
     { typeSpeed: 75, deleteSpeed: 35, pause: 1600 }
   )
 
   return (
-    <section id="top" className="relative min-h-screen flex items-center overflow-hidden pt-32 pb-20">
+    <section id="top" className="relative min-h-screen flex items-center overflow-hidden pt-28 sm:pt-32 pb-20">
       {/* Floating tech badges */}
       <div className="absolute inset-0 hidden md:block">
         {floatingBadges.map((b, i) => (
@@ -97,10 +97,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="mt-8 flex items-center justify-center gap-2 font-mono text-sm sm:text-base text-white/60"
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-mono text-sm sm:text-base text-white/60"
           >
             <Sparkles size={14} className="text-accent" />
-            <span>I'm Kishore, a&nbsp;</span>
+            <span>I'm Kishore, a freelance software developer &amp;&nbsp;</span>
             <span className="text-white font-semibold">{typed}</span>
             <span className="inline-block w-[2px] h-5 bg-secondary animate-blink" />
           </m.div>
@@ -112,9 +112,10 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.7 }}
             className="mt-8 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-white/60"
           >
-            I help founders and teams design, ship and scale production-grade
-            web products — from multi-vendor marketplaces to internal SaaS
-            dashboards. Apple-grade craft, startup speed.
+            I'm a freelance software developer helping founders and teams
+            design, ship and scale production-grade web products — from
+            multi-vendor marketplaces to internal SaaS dashboards. Apple-grade
+            craft, startup speed.
           </m.p>
 
           {/* CTAs */}
@@ -122,37 +123,18 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.9 }}
-            className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-3"
+            className="mt-12 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3"
           >
-            <a href="#work" className="btn-primary">
+            <a href="#work" className="btn-primary w-full sm:w-auto justify-center">
               View case studies
               <ArrowUpRight size={16} />
             </a>
-            <a href="#contact" className="btn-ghost">
+            <a href="#contact" className="btn-ghost w-full sm:w-auto justify-center">
               Start a project
               <span className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
             </a>
           </m.div>
         </div>
-
-        {/* Scroll indicator */}
-        <m.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.4, duration: 1 }}
-          className="absolute bottom-2 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        >
-          <span className="font-mono text-[10px] uppercase tracking-widest text-white/40">
-            Scroll
-          </span>
-          <m.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-            className="flex h-9 w-5 items-start justify-center rounded-full border border-white/20 p-1"
-          >
-            <span className="h-2 w-[2px] rounded-full bg-white/60" />
-          </m.div>
-        </m.div>
       </div>
     </section>
   )

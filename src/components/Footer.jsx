@@ -1,10 +1,9 @@
-import { Github, Linkedin, Twitter, Mail } from 'lucide-react'
+import { Github, Linkedin, Mail } from 'lucide-react'
 
 const socials = [
-  { icon: Github, href: 'https://github.com/', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://linkedin.com/', label: 'LinkedIn' },
-  { icon: Twitter, href: 'https://twitter.com/', label: 'Twitter' },
-  { icon: Mail, href: 'mailto:hello@kishore.dev', label: 'Email' }
+  { icon: Github, href: 'https://github.com/imkicha', label: 'GitHub' },
+  { icon: Linkedin, href: 'https://www.linkedin.com/in/kishore-nishaanth-845502270', label: 'LinkedIn' },
+  { icon: Mail, href: 'mailto:kishorenishaanth.work@gmail.com', label: 'Email' }
 ]
 
 export default function Footer() {
@@ -19,7 +18,7 @@ export default function Footer() {
             <div className="leading-tight">
               <div className="text-base font-semibold text-white">Kishore</div>
               <div className="text-[10px] font-mono uppercase tracking-widest text-white/50">
-                Full-stack developer · India
+                Software Engineer · India
               </div>
             </div>
           </div>

@@ -224,12 +224,14 @@ export default function About() {
 
                   {/* Portrait */}
                   <img
-                    src="/kishore_profile.jpg"
-                    alt="Kishore"
+                    src="/kishoreNishaanth-profile-removebg.webp"
+                    alt="Kishore Nishaanth — freelance software developer"
                     loading="lazy"
                     decoding="async"
+                    width="447"
+                    height="558"
                     className="absolute inset-0 h-full w-full object-cover object-top z-[1]"
-                    onError={(e) => { e.currentTarget.style.display = 'none' }}
+                    onError={(e) => { e.currentTarget.src = '/kishoreNishaanth-profile-removebg-preview.png' }}
                   />
 
                   {/* Soft top vignette */}

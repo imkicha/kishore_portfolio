@@ -15,7 +15,7 @@ export default function SectionHeader({ eyebrow, title, description, align = 'ce
         <span className="eyebrow-dot" />
         {eyebrow}
       </span>
-      <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight text-white">
+      <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight text-white">
         {title}
       </h2>
       {description && (
