@@ -7,7 +7,9 @@ import {
   TrendingUp,
   ImageIcon,
   CheckCircle2,
-  Globe
+  Globe,
+  UploadCloud,
+  CreditCard
 } from 'lucide-react'
 import SectionHeader from '../components/SectionHeader.jsx'
 import LiveLink from '../components/LiveLink.jsx'
@@ -20,6 +22,7 @@ import PokishamPreview from './projects/PokishamPreview.jsx'
 import OccasiaPreview from './projects/OccasiaPreview.jsx'
 import TimepaqPreview from './projects/TimepaqPreview.jsx'
 import BillingPreview from './projects/BillingPreview.jsx'
+import SmartXeroxPreview from './projects/SmartXeroxPreview.jsx'
 
 const projects = [
   {
@@ -265,6 +268,68 @@ const projects = [
       { kpi: 'Live', label: 'in production' }
     ],
     screenshots: ['Home & booking', 'Admin dashboard', 'Pricing page', 'Reviews & gallery']
+  },
+  {
+    n: '07',
+    name: 'SmartXerox – Elite Xerox',
+    tagline: 'Online printing & document ordering for a Madurai print shop.',
+    category: 'Full-Stack Web Application',
+    sector: 'Printing Services · Madurai',
+    year: '2026',
+    liveUrl: 'https://elitexerox.net',
+    liveLabel: 'elitexerox.net',
+    extraLinks: [{ url: 'https://smartxerox.net', label: 'smartxerox.net' }],
+    logos: [
+      { src: '/clients/smartxerox-logo.webp', alt: 'SmartXerox logo' },
+      { src: '/clients/elite-xerox-logo.webp', alt: 'Elite Xerox logo' }
+    ],
+    accent: 'from-accent via-secondary to-primary',
+    glow: 'from-accent/30 via-secondary/20 to-transparent',
+    PreviewComponent: SmartXeroxPreview,
+    highlights: [
+      {
+        icon: UploadCloud,
+        title: 'Document Upload',
+        text: 'PDF, DOCX, JPG & PNG uploads with per-file print options and live pricing.'
+      },
+      {
+        icon: CreditCard,
+        title: 'Razorpay Payments',
+        text: 'Secure online checkout with Razorpay and webhook-verified payment status.'
+      }
+    ],
+    features: [
+      'Printing Services Catalogue',
+      'PDF / DOCX / JPG / PNG Upload',
+      'Online Order Placement',
+      'Razorpay Integration',
+      'Admin Dashboard',
+      'Order Management & Tracking',
+      'Real-time Status Notifications',
+      'Auto File Retention & Deletion',
+      'Responsive Mobile UI'
+    ],
+    problem:
+      'Customers of Elite Xerox, Madurai had to visit the shop in person or send files over WhatsApp and email to get documents printed — with no clear pricing, no online payment and no way to know when an order was ready.',
+    solution:
+      'SmartXerox is an online printing services and document ordering platform: customers browse printing services, upload documents, place orders, pay online via Razorpay and track their order status in real time, while the shop manages every order from an admin dashboard. Uploaded files are automatically retained and deleted on schedule for privacy.',
+    technologies: [
+      'React.js',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Razorpay',
+      'REST APIs',
+      'HTML',
+      'CSS',
+      'JavaScript'
+    ],
+    results: [
+      { kpi: 'Live', label: 'on elitexerox.net' },
+      { kpi: '4', label: 'file formats' },
+      { kpi: 'Real-time', label: 'order tracking' }
+    ],
+    screenshots: ['Services catalogue', 'Upload & print options', 'Razorpay checkout', 'Admin orders']
   }
 ]
 
@@ -305,7 +370,28 @@ function CaseStudy({ project, index }) {
               {project.n}
             </span>
           </span>
+          {project.logos?.map((l) => (
+            <span
+              key={l.src}
+              className="inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1 border border-white/15 shadow-lg"
+            >
+              <img
+                src={l.src}
+                alt={l.alt}
+                width="40"
+                height="40"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-contain"
+              />
+            </span>
+          ))}
           <div>
+            {project.category && (
+              <span className="mb-1.5 inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-accent-400">
+                {project.category}
+              </span>
+            )}
             <div className="font-mono text-[10px] uppercase tracking-widest text-white/40">
               {project.sector} · {project.year}
             </div>
@@ -315,7 +401,26 @@ function CaseStudy({ project, index }) {
           </div>
         </div>
         {project.liveUrl ? (
-          <LiveLink href={project.liveUrl} label={project.liveLabel || 'visit site'} />
+          <div className="flex flex-wrap items-end gap-3">
+            <LiveLink href={project.liveUrl} label={project.liveLabel || 'visit site'} />
+            {project.extraLinks?.map((l) => (
+              <a
+                key={l.url}
+                href={l.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full bg-bg/85 border border-white/15 px-4 py-2 text-xs font-mono text-white backdrop-blur-md hover:border-white/30 transition-colors"
+              >
+                <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
+                <Globe size={12} className="text-secondary-400" />
+                <span className="font-semibold">{l.label}</span>
+                <ArrowUpRight
+                  size={12}
+                  className="text-white/70 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                />
+              </a>
+            ))}
+          </div>
         ) : (
           <a
             href="#contact"
@@ -339,6 +444,24 @@ function CaseStudy({ project, index }) {
                 <FeaturePill key={f}>{f}</FeaturePill>
               ))}
             </div>
+            {project.highlights && (
+              <div className="mt-6 grid sm:grid-cols-2 gap-3">
+                {project.highlights.map(({ icon: Icon, title, text }) => (
+                  <div
+                    key={title}
+                    className="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-4 flex gap-3"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/25 to-secondary/25 border border-white/10">
+                      <Icon size={16} className="text-white" />
+                    </span>
+                    <div>
+                      <div className="text-sm font-semibold text-white">{title}</div>
+                      <p className="mt-1 text-xs leading-relaxed text-white/60">{text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Problem + Solution */}

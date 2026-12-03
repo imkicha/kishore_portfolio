@@ -11,5 +11,6 @@ export const WORK_ITEMS = [
   { n: '03', name: 'Billing & Inventory SaaS' },
   { n: '04', name: 'Yosai Marketplace' },
   { n: '05', name: 'Timepaq' },
-  { n: '06', name: 'Amutham Dental Care' }
+  { n: '06', name: 'Amutham Dental Care' },
+  { n: '07', name: 'SmartXerox – Elite Xerox' }
 ].map((p) => ({ ...p, slug: slugify(p.name) }))

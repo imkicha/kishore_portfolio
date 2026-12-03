@@ -3,6 +3,7 @@ import { m, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { useCountUp } from '../hooks/useCountUp.js'
 import { Briefcase, Layers, Clock, Heart } from 'lucide-react'
+import ClientLogos from '../components/ClientLogos.jsx'
 
 const stats = [
   { value: 30, suffix: '+',  label: 'Projects shipped',     sub: 'Production-grade products', icon: Briefcase, tone: 'from-primary/30 to-transparent' },
@@ -57,6 +58,8 @@ export default function Trust() {
             <StatCard key={s.label} s={s} inView={inView} index={i} />
           ))}
         </div>
+
+        <ClientLogos />
 
         {/* trust marquee */}
         <div className="mt-20 relative overflow-hidden">
