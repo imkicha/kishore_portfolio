@@ -2,7 +2,10 @@
 // public/clients/ and add an entry below.
 const clients = [
   { name: 'SmartXerox', src: '/clients/smartxerox-logo.webp', url: 'https://smartxerox.net' },
-  { name: 'Elite Xerox', src: '/clients/elite-xerox-logo.webp', url: 'https://elitexerox.net' }
+  { name: 'Elite Xerox', src: '/clients/elite-xerox-logo.webp', url: 'https://elitexerox.net' },
+  { name: 'Amutham Dental Care', src: '/clients/amutham-dental-logo.webp', url: 'https://www.amuthamdentalcare.com/' },
+  { name: 'Astra Dental Care', src: '/clients/astra-dental-logo.webp', url: 'https://astradentalcare.in' },
+  { name: 'Yosai', src: '/clients/yosai-logo.webp', url: 'https://yosai.store', wide: true }
 ]
 
 // Repeat the list so the strip is wide enough to loop smoothly even with
@@ -34,7 +37,7 @@ export default function ClientLogos() {
               aria-hidden={i < clients.length ? undefined : true}
               className="group flex shrink-0 items-center gap-3 rounded-2xl glass px-4 py-3 transition-colors hover:border-white/20"
             >
-              <span className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center overflow-hidden rounded-xl bg-white p-1">
+              <span className={`flex h-12 sm:h-14 ${c.wide ? 'w-20 sm:w-24' : 'w-12 sm:w-14'} items-center justify-center overflow-hidden rounded-xl bg-white p-1`}>
                 <img
                   src={c.src}
                   alt=""

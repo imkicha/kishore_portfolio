@@ -17,6 +17,8 @@ const Process = lazy(() => import('./sections/Process.jsx'))
 const Testimonials = lazy(() => import('./sections/Testimonials.jsx'))
 const Contact = lazy(() => import('./sections/Contact.jsx'))
 const Pricing = lazy(() => import('./pages/Pricing.jsx'))
+// Private billing tool (unlinked route, noindex). Session-only, no storage.
+const Estimates = lazy(() => import('./pages/estimates/Estimates.jsx'))
 
 const FallbackSpace = () => <div className="h-[60vh]" aria-hidden />
 
@@ -86,6 +88,14 @@ export default function App() {
             element={
               <Suspense fallback={<FallbackSpace />}>
                 <Pricing />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/estimates"
+            element={
+              <Suspense fallback={<FallbackSpace />}>
+                <Estimates />
               </Suspense>
             }
           />

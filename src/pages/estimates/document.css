@@ -1,0 +1,792 @@
+/* ==========================================================================
+   Printable A4 document (`inv-` prefix). Two templates:
+     .inv-modern  — Modern Professional (dark brand header, violet/cyan accents)
+     .inv-minimal — Minimal Business (black & white, editorial)
+   Shared by the live preview, the print copy and PDF capture.
+   ========================================================================== */
+
+.inv-doc {
+  --ink: #161823;
+  --ink-2: #434656;
+  --ink-3: #6b6f80;
+  --rule: #e8e8ef;
+  --brand: #7c3aed;
+  --brand-2: #06b6d4;
+  --brand-3: #f59e0b;
+  --brand-soft: #f4f0ff;
+
+  box-sizing: border-box;
+  width: 794px;
+  min-height: 1123px;
+  padding: 40px 44px 24px;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.inv-doc *,
+.inv-doc *::before,
+.inv-doc *::after {
+  box-sizing: border-box;
+}
+.inv-doc dl,
+.inv-doc dd,
+.inv-doc ol {
+  margin: 0;
+}
+/* The off-screen copy used for PDF capture should be exactly as tall as its content. */
+.est-print-root .inv-doc {
+  min-height: 0;
+}
+
+/* ---------- Header ---------- */
+.inv-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 28px;
+}
+.inv-brand {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  min-width: 0;
+}
+.inv-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+.inv-brand-name {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.inv-brand-tag {
+  margin-top: 3px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.inv-brand-contact {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 380px;
+  margin-top: 9px;
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+.inv-brand-contact span:not(:last-child)::after {
+  content: '·';
+  margin: 0 7px;
+  opacity: 0.6;
+}
+.inv-title {
+  flex-shrink: 0;
+  text-align: right;
+}
+.inv-title-text {
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  margin-right: -0.14em; /* cancel trailing letter-spacing so it aligns right */
+}
+.inv-meta {
+  display: grid;
+  gap: 5px;
+  margin-top: 10px;
+}
+.inv-meta > div {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 12px;
+}
+.inv-meta dt {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.inv-meta dd {
+  min-width: 92px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Labels ---------- */
+.inv-label {
+  margin-bottom: 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.inv-pre {
+  white-space: pre-line;
+}
+.inv-muted {
+  color: var(--ink-2);
+}
+
+/* ---------- Parties ---------- */
+.inv-parties {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 28px;
+  margin-top: 18px;
+}
+.inv-party {
+  color: var(--ink-2);
+  font-size: 11.5px;
+  line-height: 1.5;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.inv-party-name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.inv-party-strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.inv-duration {
+  margin-top: 6px;
+  color: var(--ink);
+}
+.inv-duration span {
+  font-weight: 600;
+}
+
+/* ---------- Items table ---------- */
+.inv-table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.inv-table th {
+  padding: 10px 12px;
+  background: var(--brand-soft);
+  color: #4c1d95;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.inv-table th:first-child {
+  border-radius: 8px 0 0 8px;
+}
+.inv-table th:last-child {
+  border-radius: 0 8px 8px 0;
+}
+.inv-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.inv-table .c-n {
+  width: 38px;
+  color: var(--ink-3);
+}
+.inv-table .c-num {
+  width: 104px;
+  text-align: right;
+  white-space: nowrap;
+}
+.inv-table th.c-num:nth-child(3),
+.inv-table td.c-num:nth-child(3) {
+  width: 54px;
+}
+.inv-table .c-strong {
+  font-weight: 600;
+}
+.inv-item {
+  font-size: 12.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.inv-item-sub {
+  margin-top: 3px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.inv-empty {
+  text-align: center;
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+/* ---------- Summary ---------- */
+.inv-summary {
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 28px;
+  margin-top: 16px;
+  align-items: start;
+}
+.inv-summary-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.inv-words {
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: #fafafc;
+  border: 1px solid var(--rule);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.inv-payment {
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.inv-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.inv-box-head .inv-label {
+  margin-bottom: 0;
+}
+.inv-summary-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.inv-words .inv-label {
+  margin-bottom: 3px;
+}
+
+/* Project confirmation advance */
+.inv-confirm {
+  padding: 11px 14px 10px;
+  border: 1.5px solid var(--brand);
+  border-radius: 10px;
+  background: var(--brand-soft);
+}
+.inv-confirm-text {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.inv-confirm-amt {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.inv-confirm-amt span {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.inv-confirm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(124, 58, 237, 0.2);
+}
+.inv-confirm-grid dt {
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+.inv-confirm-grid dd {
+  font-size: 12px;
+  font-weight: 700;
+}
+.inv-confirm-grid dd.is-due {
+  color: #b45309;
+}
+.inv-payment dl > div,
+.inv-totals > div,
+.inv-bank dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.inv-payment dl > div {
+  padding: 3px 0;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.inv-payment dd {
+  font-weight: 600;
+  color: var(--ink);
+}
+.inv-payment .inv-payment-due {
+  margin-top: 4px;
+  padding-top: 7px;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.inv-status {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.inv-status.is-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+.inv-status.is-received {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+.inv-status.is-partial {
+  background: #cffafe;
+  color: #155e75;
+}
+.inv-status.is-paid {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.inv-totals > div {
+  padding: 6px 2px;
+  border-bottom: 1px dashed var(--rule);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.inv-totals dd {
+  font-weight: 600;
+  color: var(--ink);
+}
+.inv-totals .inv-discount dd {
+  color: #047857;
+}
+.inv-totals .inv-grand {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+.inv-totals .inv-grand dd {
+  color: #fff;
+  font-weight: 800;
+}
+
+/* ---------- Payment summary & schedule ---------- */
+.inv-schedule {
+  margin-top: 18px;
+  padding: 12px 14px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.inv-schedule-note {
+  margin: 4px 0 8px;
+  font-size: 10.5px;
+  color: var(--ink-2);
+}
+.inv-schedule-note strong {
+  color: var(--ink);
+}
+.inv-sched-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+.inv-sched-table th {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.inv-sched-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+  color: var(--ink-2);
+}
+.inv-sched-table td:first-child,
+.inv-sched-table th:first-child {
+  padding-left: 0;
+}
+.inv-sched-table .inv-item {
+  font-size: 11.5px;
+  color: var(--ink);
+}
+.inv-sched-table .inv-item-sub {
+  margin-top: 0;
+  font-size: 9.5px;
+}
+.inv-sched-table .c-num {
+  text-align: right;
+  white-space: nowrap;
+}
+.inv-sched-table .c-strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+.inv-sched-table .c-st {
+  width: 96px;
+  text-align: right;
+  padding-right: 0;
+}
+.inv-sched-table .inv-status {
+  font-size: 8.5px;
+  white-space: nowrap;
+}
+.inv-sched-table tfoot td {
+  border-bottom: 0;
+  padding-top: 8px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.inv-balance-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.inv-balance-line strong {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* ---------- Terms ---------- */
+.inv-terms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 16px;
+}
+.inv-terms ol {
+  padding-left: 16px;
+  list-style: decimal;
+}
+.inv-terms li {
+  margin-bottom: 3px;
+  padding-left: 2px;
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* ---------- Bank + signature ---------- */
+.inv-sign-row {
+  display: grid;
+  grid-template-columns: 1fr 210px;
+  gap: 28px;
+  margin-top: 18px;
+  align-items: end;
+}
+.inv-sign-row.no-bank .inv-sign {
+  grid-column: 2;
+}
+.inv-bank {
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.inv-bank-body {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.inv-bank dl {
+  flex: 1;
+  min-width: 0;
+}
+.inv-bank dl > div {
+  justify-content: flex-start;
+  padding: 2px 0;
+  font-size: 11px;
+}
+.inv-bank dt {
+  width: 92px;
+  flex-shrink: 0;
+  color: var(--ink-3);
+}
+.inv-bank dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.inv-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.inv-qr canvas {
+  display: block;
+  width: 84px !important;
+  height: 84px !important;
+}
+.inv-qr span {
+  max-width: 110px;
+  font-size: 9px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--ink-2);
+}
+.inv-sign {
+  text-align: center;
+}
+.inv-sign-for {
+  font-size: 11px;
+  font-weight: 600;
+}
+.inv-sign-line {
+  position: relative;
+  height: 34px;
+  border-bottom: 1px solid #9ca3af;
+}
+.inv-sign.is-signed .inv-sign-line {
+  height: 48px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.inv-sign-img {
+  display: block;
+  max-width: 190px;
+  max-height: 46px;
+  margin-bottom: -5px;
+  object-fit: contain;
+}
+.inv-sign-stamp {
+  margin-top: 5px;
+  font-size: 8.5px;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+.inv-sign-stamp strong {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.inv-sign-label {
+  margin-top: 6px;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ---------- Footer ---------- */
+.inv-foot {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+.inv-thanks {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand);
+}
+.inv-foot-note {
+  margin-top: 4px;
+  font-size: 9.5px;
+  color: var(--ink-3);
+}
+
+/* ==========================================================================
+   Template: Modern Professional
+   ========================================================================== */
+.inv-modern .inv-head {
+  margin: -40px -44px 0;
+  padding: 26px 44px 22px;
+  background: linear-gradient(135deg, #0e0e16 0%, #1a1430 58%, #0c1b24 100%);
+  color: #fff;
+}
+.inv-modern .inv-brand-tag {
+  color: rgba(255, 255, 255, 0.55);
+}
+.inv-modern .inv-brand-contact {
+  color: rgba(255, 255, 255, 0.78);
+}
+.inv-modern .inv-title-text {
+  color: #fff;
+}
+.inv-modern .inv-meta dt {
+  color: rgba(255, 255, 255, 0.5);
+}
+.inv-modern .inv-meta dd {
+  color: #fff;
+}
+.inv-modern .inv-accent {
+  height: 4px;
+  margin: 0 -44px;
+  background: linear-gradient(90deg, var(--brand), var(--brand-2), var(--brand-3));
+}
+
+/* ==========================================================================
+   Template: Minimal Business
+   ========================================================================== */
+.inv-minimal {
+  --brand-soft: transparent;
+}
+.inv-minimal .inv-accent {
+  display: none;
+}
+.inv-minimal .inv-head {
+  padding-bottom: 22px;
+  border-bottom: 2px solid #111;
+}
+.inv-minimal .inv-logo {
+  border-radius: 4px;
+  background: #111;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+}
+.inv-minimal .inv-brand-name,
+.inv-minimal .inv-title-text {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #111;
+}
+.inv-minimal .inv-title-text {
+  font-weight: 400;
+  letter-spacing: 0.24em;
+}
+.inv-minimal .inv-brand-tag,
+.inv-minimal .inv-brand-contact,
+.inv-minimal .inv-meta dt {
+  color: #555;
+}
+.inv-minimal .inv-label {
+  color: #111;
+}
+.inv-minimal .inv-table th {
+  padding: 9px 12px;
+  border-bottom: 1.5px solid #111;
+  border-radius: 0 !important;
+  color: #111;
+}
+.inv-minimal .inv-words {
+  background: none;
+  border: 0;
+  border-left: 2px solid #111;
+  border-radius: 0;
+  padding: 4px 12px;
+}
+.inv-minimal .inv-confirm {
+  border: 1.5px solid #111;
+  border-radius: 0;
+}
+.inv-minimal .inv-confirm-grid {
+  border-top-color: #d4d4d8;
+}
+.inv-minimal .inv-confirm-grid dd.is-due {
+  color: #111;
+}
+.inv-minimal .inv-schedule {
+  border-radius: 0;
+  border-color: #d4d4d8;
+}
+.inv-minimal .inv-balance-line {
+  border-radius: 0;
+  border-top: 2px solid #111;
+  background: none;
+}
+.inv-minimal .inv-payment,
+.inv-minimal .inv-bank {
+  border-radius: 0;
+  border-color: #d4d4d8;
+}
+.inv-minimal .inv-totals .inv-grand {
+  border-radius: 0;
+  border-top: 2px solid #111;
+  border-bottom: 2px solid #111;
+  background: none;
+  color: #111;
+}
+.inv-minimal .inv-totals .inv-grand dd {
+  color: #111;
+}
+.inv-minimal .inv-totals .inv-discount dd {
+  color: #111;
+}
+.inv-minimal .inv-status {
+  border: 1px solid #111;
+  background: none;
+  color: #111;
+}
+.inv-minimal .inv-thanks {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #111;
+}
+
+/* ==========================================================================
+   Print — the page margins come from @page; keep rows and blocks intact.
+   ========================================================================== */
+@media print {
+  .inv-doc {
+    width: auto;
+    min-height: 0;
+    padding: 0;
+  }
+  .inv-modern .inv-head {
+    margin: 0;
+    padding: 26px 28px 22px;
+    border-radius: 10px 10px 0 0;
+  }
+  .inv-modern .inv-accent {
+    margin: 0;
+  }
+  .inv-table thead {
+    display: table-header-group;
+  }
+  .inv-doc [data-keep],
+  .inv-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

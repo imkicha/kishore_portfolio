@@ -154,11 +154,12 @@ const projects = [
     tagline: 'A multi-vendor commerce platform built for scale.',
     sector: 'E-commerce · Multi-vendor',
     year: '2025',
-    liveUrl: 'http://136.185.19.6:81/',
-    liveLabel: 'live demo',
+    liveUrl: 'https://yosai.store',
+    liveLabel: 'yosai.store',
     accent: 'from-primary via-secondary to-accent',
     glow: 'from-primary/30 via-secondary/20 to-transparent',
     PreviewComponent: YosaiPreview,
+    logos: [{ src: '/clients/yosai-logo.webp', alt: 'Yosai logo', wide: true }],
     features: [
       'Multi-Vendor System',
       'Wallet Management',
@@ -237,6 +238,7 @@ const projects = [
     liveUrl: 'https://www.amuthamdentalcare.com/',
     liveLabel: 'live demo',
     PreviewComponent: AmuthamPreview,
+    logos: [{ src: '/clients/amutham-dental-logo.webp', alt: 'Amutham Dental Care logo' }],
     features: [
       'Online Booking',
       'Admin Dashboard',
@@ -373,7 +375,7 @@ function CaseStudy({ project, index }) {
           {project.logos?.map((l) => (
             <span
               key={l.src}
-              className="inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1 border border-white/15 shadow-lg"
+              className={`inline-flex h-12 ${l.wide ? 'w-20' : 'w-12'} shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1 border border-white/15 shadow-lg`}
             >
               <img
                 src={l.src}

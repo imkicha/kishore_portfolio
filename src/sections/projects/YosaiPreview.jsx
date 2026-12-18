@@ -10,7 +10,7 @@ export default function YosaiPreview() {
         <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/60" />
         <span className="h-2.5 w-2.5 rounded-full bg-green-500/60" />
         <span className="ml-3 text-[10px] font-mono text-white/40">
-          yosai-admin.app · dashboard
+          yosai.store · dashboard
         </span>
       </div>
 
