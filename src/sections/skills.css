@@ -1,0 +1,121 @@
+.skills__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.skills__list {
+  display: flex;
+  flex-direction: column;
+}
+.skills__group {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(24px, 3.2vw, 44px) 0;
+  transition: opacity 0.5s var(--k-ease);
+}
+.skills__rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--k-line-2);
+  transform-origin: left;
+}
+.skills__group:last-child {
+  border-bottom: 1px solid var(--k-line-2);
+}
+@media (hover: hover) {
+  .skills__list:hover .skills__group:not(:hover) {
+    opacity: 0.38;
+  }
+}
+.skills__head {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 0.35rem 1rem;
+  align-items: baseline;
+}
+.skills__num {
+  font-family: var(--k-font-mono);
+  font-size: 0.72rem;
+  color: var(--k-accent);
+}
+.skills__label {
+  font-family: var(--k-font-display);
+  font-size: clamp(1.8rem, 3.4vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.skills__desc {
+  grid-column: 2;
+  font-size: 0.9rem;
+  color: var(--k-muted);
+}
+.skills__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-content: flex-start;
+}
+.skills__chip {
+  padding: 0.6rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--k-line-2);
+  font-size: 0.92rem;
+  color: rgba(243, 242, 238, 0.85);
+  transition: background-color 0.35s var(--k-ease), color 0.35s, border-color 0.35s, transform 0.5s var(--k-ease);
+}
+.skills__chip:hover {
+  background: var(--k-accent);
+  border-color: var(--k-accent);
+  color: var(--k-accent-ink);
+  transform: translateY(-3px) rotate(-2deg);
+}
+@media (min-width: 900px) {
+  .skills__group {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+  }
+  .skills__head {
+    grid-template-columns: 3rem 1fr;
+  }
+}
+
+.skills-ribbon {
+  margin-top: clamp(72px, 10vw, 140px);
+  overflow: hidden;
+  border-block: 1px solid var(--k-line);
+  padding-block: clamp(14px, 2vw, 24px);
+}
+.skills-ribbon__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  font-family: var(--k-font-display);
+  font-size: clamp(2.2rem, 6vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.skills-ribbon__item {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.skills-ribbon__item:nth-child(even) {
+  font-family: var(--k-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--k-muted);
+}
+.skills-ribbon__sep {
+  margin: 0 0.4em;
+  font-family: var(--k-font-display);
+  font-style: normal;
+  font-weight: 300;
+  color: var(--k-accent);
+}

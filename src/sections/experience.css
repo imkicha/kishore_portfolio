@@ -1,0 +1,122 @@
+.exp__list {
+  position: relative;
+  padding-left: 36px;
+}
+.exp__items {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 6vw, 88px);
+}
+.exp__line {
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--k-line-2);
+}
+.exp__progress {
+  position: absolute;
+  inset: 0;
+  background: var(--k-accent);
+  transform-origin: top;
+}
+.exp__item {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+}
+.exp__node {
+  position: absolute;
+  left: -36px;
+  top: 0.35rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--k-bg);
+  border: 1px solid var(--k-line-2);
+  transition: background-color 0.5s var(--k-ease), border-color 0.5s, box-shadow 0.5s;
+}
+.exp__item.is-active .exp__node {
+  background: var(--k-accent);
+  border-color: var(--k-accent);
+  box-shadow: 0 0 0 6px rgba(212, 255, 58, 0.12);
+}
+.exp__period {
+  font-family: var(--k-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--k-muted);
+  transition: color 0.5s;
+}
+.exp__item.is-active .exp__period {
+  color: var(--k-accent);
+}
+.exp__role {
+  font-family: var(--k-font-display);
+  font-size: clamp(1.6rem, 3.2vw, 2.8rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.exp__org {
+  margin-top: 0.5rem;
+  font-family: var(--k-font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--k-muted);
+}
+.exp__text {
+  margin-top: 1rem;
+  max-width: 44rem;
+  line-height: 1.7;
+  color: rgba(243, 242, 238, 0.72);
+}
+.exp__work {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.exp__work-link {
+  display: inline-flex;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--k-line-2);
+  font-size: 0.85rem;
+  transition: background-color 0.35s, color 0.35s, border-color 0.35s;
+}
+.exp__work-link:hover {
+  background: var(--k-fg);
+  border-color: var(--k-fg);
+  color: var(--k-bg);
+}
+.exp__work-status {
+  color: var(--k-muted);
+}
+.exp__work-link:hover .exp__work-status {
+  color: inherit;
+}
+@media (min-width: 900px) {
+  .exp__list {
+    padding-left: 0;
+  }
+  .exp__line {
+    left: calc(25% - 6px);
+  }
+  .exp__item {
+    grid-template-columns: 25% 1fr;
+    gap: 0 56px;
+  }
+  .exp__node {
+    left: calc(25% - 11px);
+  }
+  .exp__content {
+    padding-left: 8px;
+  }
+  .exp__period {
+    padding-top: 0.5rem;
+    font-size: 0.85rem;
+  }
+}

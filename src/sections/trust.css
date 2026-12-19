@@ -1,0 +1,92 @@
+.trust {
+  position: relative;
+  padding-block: clamp(40px, 6vw, 80px) clamp(72px, 10vw, 140px);
+  overflow: hidden;
+}
+.trust__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--k-line);
+  border-left: 1px solid var(--k-line);
+}
+.trust__stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.6vw, 36px);
+  border-right: 1px solid var(--k-line);
+  border-bottom: 1px solid var(--k-line);
+  transition: background-color 0.5s var(--k-ease);
+}
+.trust__stat:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+.trust__idx {
+  font-family: var(--k-font-mono);
+  font-size: 0.66rem;
+  color: var(--k-dim);
+}
+.trust__value {
+  margin-top: clamp(24px, 4vw, 56px);
+  font-family: var(--k-font-display);
+  font-size: clamp(2.8rem, 6vw, 5.6rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.trust__suffix {
+  color: var(--k-accent);
+}
+.trust__label {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.trust__sub {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--k-muted);
+}
+@media (min-width: 1024px) {
+  .trust__stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- scroll band ---------- */
+.trust-band {
+  margin-top: clamp(64px, 9vw, 120px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  font-family: var(--k-font-display);
+  font-size: clamp(2.4rem, 7vw, 6.5rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+.trust-band__row {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.trust-band__row--alt {
+  font-family: var(--k-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(243, 242, 238, 0.35);
+}
+.trust-band__item {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.trust-band__star {
+  margin: 0 0.45em;
+  font-size: 0.4em;
+  color: var(--k-accent);
+  -webkit-text-stroke: 0;
+}

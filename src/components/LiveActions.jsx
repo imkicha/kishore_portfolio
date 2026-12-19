@@ -25,7 +25,7 @@ export default function LiveActions({ href, label }) {
   }
 
   return (
-    <div className="rounded-2xl glass gradient-border p-4">
+    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
       {/* Header row: status + domain */}
       <div className="mb-3 flex items-center gap-2">
         <span className="relative flex h-2 w-2">
@@ -44,7 +44,7 @@ export default function LiveActions({ href, label }) {
           href={href}
           target="_blank"
           rel="noreferrer"
-          className="group flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-secondary px-4 py-2.5 text-sm font-semibold text-white transition-all hover:shadow-glow"
+          className="group flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#f3f2ee] px-4 py-2.5 text-sm font-semibold text-[#0b0b0c] transition-colors hover:bg-[#d4ff3a]"
         >
           <Globe size={15} />
           Open
@@ -58,7 +58,7 @@ export default function LiveActions({ href, label }) {
           type="button"
           onClick={copy}
           aria-label="Copy live link"
-          className="inline-flex items-center justify-center gap-1.5 rounded-xl glass glass-hover px-3.5 py-2.5 text-sm font-medium text-white/80"
+          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.08] bg-white/[0.02] px-3.5 py-2.5 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.06]"
         >
           {copied ? <Check size={15} className="text-emerald-400" /> : <Copy size={15} />}
           <span className="hidden sm:inline">{copied ? 'Copied' : 'Copy'}</span>
@@ -70,7 +70,7 @@ export default function LiveActions({ href, label }) {
           aria-label="Show QR code"
           aria-pressed={showQR}
           className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
-            showQR ? 'bg-white/10 text-white' : 'glass glass-hover text-white/80'
+            showQR ? 'bg-white/10 text-white border border-white/20' : 'border border-white/[0.08] bg-white/[0.02] text-white/80 hover:bg-white/[0.06]'
           }`}
         >
           <QrCode size={15} />

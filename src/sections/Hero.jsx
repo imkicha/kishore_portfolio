@@ -1,141 +1,152 @@
-import { m } from 'framer-motion'
-import { ArrowUpRight, Sparkles } from 'lucide-react'
-import { useTypewriter } from '../hooks/useTypewriter.js'
+import { useRef } from 'react'
+import { ArrowUpRight, ArrowDown } from 'lucide-react'
+import { gsap, SplitText, useGSAP } from '../lib/gsap.js'
+import { onIntroDone } from '../lib/intro.js'
+import './hero.css'
 
-const floatingBadges = [
-  { label: 'React',      top: '8%',  left: '4%',  delay: 0,   tone: 'cyan' },
-  { label: 'Node.js',    top: '18%', right: '6%', delay: 0.3, tone: 'violet' },
-  { label: 'TypeScript', top: '62%', left: '2%',  delay: 0.6, tone: 'cyan' },
-  { label: 'PostgreSQL', bottom: '12%', right: '4%', delay: 0.9, tone: 'amber' },
-  { label: 'AWS',        top: '40%', left: '0%',  delay: 1.2, tone: 'amber' },
-  { label: 'Next.js',    bottom: '24%', left: '6%', delay: 1.5, tone: 'violet' },
-  { label: 'MongoDB',    top: '36%', right: '2%', delay: 1.8, tone: 'cyan' },
-  { label: 'Tailwind',   bottom: '38%', right: '10%', delay: 2.1, tone: 'violet' }
-]
-
-const toneToClasses = {
-  cyan:   'from-secondary/20 to-secondary/5 border-secondary/30 text-secondary-400',
-  violet: 'from-primary/20 to-primary/5 border-primary/30 text-primary-400',
-  amber:  'from-accent/20 to-accent/5 border-accent/30 text-accent-400'
-}
+const stack = ['React.js', 'Node.js', 'SaaS', 'Software Engineer']
 
 export default function Hero() {
-  const typed = useTypewriter(
-    ['Software Engineer', 'React Engineer', 'Product Builder', 'API Architect'],
-    { typeSpeed: 75, deleteSpeed: 35, pause: 1600 }
+  const root = useRef(null)
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add(
+        { motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width: 900px) and (pointer: fine)' },
+        (ctx) => {
+          const { motion, desktop } = ctx.conditions
+          if (!motion) return
+
+          // ---- Entrance (paused until the loader lifts) ----
+          const split = SplitText.create('.hero__line', { type: 'chars', mask: 'chars', charsClass: 'hero__char' })
+          const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } })
+          tl.from(split.chars, { yPercent: 120, duration: 1.5, stagger: 0.035 })
+            .from('.hero__glow', { autoAlpha: 0, scale: 0.6, duration: 2.4, ease: 'power2.out' }, 0)
+            .from('.hero__meta > *', { y: 24, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.35)
+            .from('.hero__bottom > *', { y: 60, autoAlpha: 0, duration: 1.3, stagger: 0.1 }, 0.55)
+            .from('.hero__badge', { scale: 0.4, rotate: -90, autoAlpha: 0, duration: 1.6 }, 0.7)
+            .from('.hero__scroll', { y: 30, autoAlpha: 0, duration: 1 }, 1)
+          const unsubscribe = onIntroDone(() => tl.play())
+
+          // ---- Scroll out: name drifts up, content fades ----
+          gsap
+            .timeline({
+              scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true }
+            })
+            .to('.hero__name', { yPercent: desktop ? -28 : -14, ease: 'none' }, 0)
+            .to('.hero__bottom', { y: desktop ? -80 : -30, autoAlpha: 0.15, ease: 'none' }, 0)
+            .to('.hero__glow', { yPercent: 40, scale: 1.25, ease: 'none' }, 0)
+            .to('.hero__scroll', { autoAlpha: 0, ease: 'none', duration: 0.2 }, 0)
+
+          // ---- Ambient drift + cursor parallax (desktop) ----
+          gsap.to('.hero__glow-inner', {
+            xPercent: 12,
+            yPercent: -10,
+            duration: 9,
+            ease: 'sine.inOut',
+            yoyo: true,
+            repeat: -1
+          })
+          if (desktop) {
+            const glowX = gsap.quickTo('.hero__glow', 'x', { duration: 1.6, ease: 'power3.out' })
+            const glowY = gsap.quickTo('.hero__glow', 'y', { duration: 1.6, ease: 'power3.out' })
+            const gridX = gsap.quickTo('.hero__grid', 'x', { duration: 2, ease: 'power3.out' })
+            const gridY = gsap.quickTo('.hero__grid', 'y', { duration: 2, ease: 'power3.out' })
+            const onMove = (e) => {
+              const nx = e.clientX / window.innerWidth - 0.5
+              const ny = e.clientY / window.innerHeight - 0.5
+              glowX(nx * 120)
+              glowY(ny * 90)
+              gridX(nx * -24)
+              gridY(ny * -18)
+            }
+            window.addEventListener('pointermove', onMove, { passive: true })
+            return () => {
+              unsubscribe()
+              window.removeEventListener('pointermove', onMove)
+            }
+          }
+          return unsubscribe
+        }
+      )
+    },
+    { scope: root }
   )
 
   return (
-    <section id="top" className="relative min-h-screen flex items-center overflow-hidden pt-28 sm:pt-32 pb-20">
-      {/* Floating tech badges */}
-      <div className="absolute inset-0 hidden md:block">
-        {floatingBadges.map((b, i) => (
-          <m.div
-            key={b.label}
-            initial={{ opacity: 0, y: 20, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ delay: 1 + b.delay * 0.15, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            style={{ top: b.top, bottom: b.bottom, left: b.left, right: b.right }}
-            className="absolute"
-          >
-            <m.div
-              animate={{ y: [0, -14, 0] }}
-              transition={{ duration: 6 + i * 0.4, repeat: Infinity, ease: 'easeInOut', delay: b.delay }}
-              className={`inline-flex items-center gap-2 rounded-full border bg-gradient-to-br ${toneToClasses[b.tone]} px-4 py-1.5 text-xs font-mono backdrop-blur-md`}
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-current opacity-80" />
-              {b.label}
-            </m.div>
-          </m.div>
-        ))}
-      </div>
-
-      <div className="container-x px-6 md:px-10 lg:px-16 relative">
-        <div className="mx-auto max-w-4xl text-center">
-          {/* Eyebrow */}
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 mb-8"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">
-              Available for new projects · 2026
-            </span>
-          </m.div>
-
-          {/* Headline */}
-          <m.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-            className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-bold leading-[0.95] tracking-tight text-white"
-          >
-            Building{' '}
-            <span className="relative inline-block">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent bg-[length:200%_auto] animate-gradient">
-                premium
-              </span>
-              <m.span
-                aria-hidden
-                initial={{ width: 0 }}
-                animate={{ width: '100%' }}
-                transition={{ delay: 1.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute -bottom-2 left-0 h-[3px] rounded-full bg-gradient-to-r from-primary to-secondary"
-              />
-            </span>
-            <br />
-            digital products that scale.
-          </m.h1>
-
-          {/* Typing line */}
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-mono text-sm sm:text-base text-white/60"
-          >
-            <Sparkles size={14} className="text-accent" />
-            <span>I'm Kishore, a freelance software developer &amp;&nbsp;</span>
-            <span className="text-white font-semibold">{typed}</span>
-            <span className="inline-block w-[2px] h-5 bg-secondary animate-blink" />
-          </m.div>
-
-          {/* Description */}
-          <m.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
-            className="mt-8 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-white/60"
-          >
-            I'm a freelance software developer helping founders and teams
-            design, ship and scale production-grade web products — from
-            multi-vendor marketplaces to internal SaaS dashboards. Apple-grade
-            craft, startup speed.
-          </m.p>
-
-          {/* CTAs */}
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9 }}
-            className="mt-12 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3"
-          >
-            <a href="#work" className="btn-primary w-full sm:w-auto justify-center">
-              View case studies
-              <ArrowUpRight size={16} />
-            </a>
-            <a href="#contact" className="btn-ghost w-full sm:w-auto justify-center">
-              Start a project
-              <span className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            </a>
-          </m.div>
+    <section id="top" ref={root} className="hero">
+      <div className="hero__bg" aria-hidden>
+        <div className="hero__grid" />
+        <div className="hero__glow">
+          <div className="hero__glow-inner" />
         </div>
       </div>
+
+      <div className="k-wrap hero__inner">
+        <div className="hero__meta">
+          <span className="hero__avail">
+            <span className="k-dot" /> Available for new projects · 2026
+          </span>
+          <span className="hero__loc">Based in Bengaluru, India — working worldwide</span>
+        </div>
+
+        <h1 className="hero__name">
+          <span className="hero__line">Kishore</span>
+          <span className="hero__line hero__line--serif">Nishaanth</span>
+        </h1>
+
+        <div className="hero__bottom">
+          <div className="hero__role">
+            <p className="hero__role-title">
+              Full Stack <span className="k-serif">Developer</span>
+            </p>
+            <ul className="hero__stack" aria-label="Focus areas">
+              {stack.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="hero__intro">
+            I'm a freelance software developer helping founders and teams design, ship and scale
+            production-grade web products — from multi-vendor marketplaces to internal SaaS
+            dashboards. Apple-grade craft, startup speed.
+          </p>
+
+          <div className="hero__ctas">
+            <a href="#work" className="k-btn k-btn--accent">
+              View Projects <ArrowUpRight size={17} />
+            </a>
+            <a href="#contact" className="k-btn">
+              Contact Me
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" className="hero__badge" aria-label="Scroll to about section" tabIndex={-1}>
+        <svg viewBox="0 0 200 200" className="hero__badge-ring" aria-hidden>
+          <defs>
+            <path id="hero-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+          </defs>
+          <text>
+            <textPath href="#hero-circle">
+              Full Stack Developer • React • Node • SaaS •
+            </textPath>
+          </text>
+        </svg>
+        <span className="hero__badge-core">
+          <ArrowDown size={22} />
+        </span>
+      </a>
+
+      <a href="#about" className="hero__scroll" aria-label="Scroll to about section">
+        <span>Scroll</span>
+        <span className="hero__scroll-track">
+          <span className="hero__scroll-thumb" />
+        </span>
+      </a>
     </section>
   )
 }

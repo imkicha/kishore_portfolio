@@ -1,3 +1,5 @@
+import './clientLogos.css'
+
 // Scrolling "Clients" logo strip. To add a client, drop a small .webp into
 // public/clients/ and add an entry below.
 const clients = [
@@ -18,14 +20,14 @@ const row = Array.from(
 
 export default function ClientLogos() {
   return (
-    <div className="mt-20">
-      <div className="mb-6 text-center font-mono text-[10px] uppercase tracking-widest text-white/40">
-        Trusted by clients
+    <div className="clients" data-reveal>
+      <div className="clients__head">
+        <span className="k-label">
+          <span className="k-label__rule" /> Trusted by clients
+        </span>
       </div>
-      <div className="relative overflow-hidden">
-        <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-32 z-10 bg-gradient-to-r from-bg to-transparent" />
-        <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-32 z-10 bg-gradient-to-l from-bg to-transparent" />
-        <div className="marquee-track gap-6 sm:gap-10 hover:[animation-play-state:paused]">
+      <div className="clients__viewport">
+        <div className="marquee-track clients__track">
           {[...row, ...row].map((c, i) => (
             <a
               key={`${c.name}-${i}`}
@@ -35,22 +37,12 @@ export default function ClientLogos() {
               aria-label={c.name}
               tabIndex={i < clients.length ? undefined : -1}
               aria-hidden={i < clients.length ? undefined : true}
-              className="group flex shrink-0 items-center gap-3 rounded-2xl glass px-4 py-3 transition-colors hover:border-white/20"
+              className="clients__item"
             >
-              <span className={`flex h-12 sm:h-14 ${c.wide ? 'w-20 sm:w-24' : 'w-12 sm:w-14'} items-center justify-center overflow-hidden rounded-xl bg-white p-1`}>
-                <img
-                  src={c.src}
-                  alt=""
-                  width="56"
-                  height="56"
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-contain"
-                />
+              <span className={`clients__logo${c.wide ? ' clients__logo--wide' : ''}`}>
+                <img src={c.src} alt="" width="56" height="56" loading="lazy" decoding="async" />
               </span>
-              <span className="whitespace-nowrap font-display text-base sm:text-lg font-semibold text-white/60 transition-colors group-hover:text-white">
-                {c.name}
-              </span>
+              <span className="clients__name">{c.name}</span>
             </a>
           ))}
         </div>

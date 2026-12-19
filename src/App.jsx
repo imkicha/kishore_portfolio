@@ -1,18 +1,19 @@
 import { useState, useEffect, lazy, Suspense } from 'react'
-import { LazyMotion, domAnimation, AnimatePresence } from 'framer-motion'
-import { Routes, Route, useLocation } from 'react-router-dom'
-import LoadingScreen from './components/LoadingScreen.jsx'
-import CursorGlow from './components/CursorGlow.jsx'
+import { LazyMotion, domAnimation } from 'framer-motion'
+import { Routes, Route } from 'react-router-dom'
+import Loader from './components/Loader.jsx'
+import SmoothScroll from './components/SmoothScroll.jsx'
 import Navbar from './components/Navbar.jsx'
 import Hero from './sections/Hero.jsx'
 import Trust from './sections/Trust.jsx'
-import BackgroundFX from './components/BackgroundFX.jsx'
 import Footer from './components/Footer.jsx'
 
-// Lazy-load below-the-fold sections to slim initial JS
+// Lazy-load below-the-fold sections to slim initial JS. <SmoothScroll />
+// refreshes ScrollTrigger when they mount and change the page height.
 const About = lazy(() => import('./sections/About.jsx'))
 const Projects = lazy(() => import('./sections/Projects.jsx'))
 const Skills = lazy(() => import('./sections/Skills.jsx'))
+const Experience = lazy(() => import('./sections/Experience.jsx'))
 const Process = lazy(() => import('./sections/Process.jsx'))
 const Testimonials = lazy(() => import('./sections/Testimonials.jsx'))
 const Contact = lazy(() => import('./sections/Contact.jsx'))
@@ -20,7 +21,7 @@ const Pricing = lazy(() => import('./pages/Pricing.jsx'))
 // Private billing tool (unlinked route, noindex). Session-only, no storage.
 const Estimates = lazy(() => import('./pages/estimates/Estimates.jsx'))
 
-const FallbackSpace = () => <div className="h-[60vh]" aria-hidden />
+const FallbackSpace = () => <div style={{ height: '100vh' }} aria-hidden />
 
 function Home() {
   return (
@@ -31,6 +32,7 @@ function Home() {
         <About />
         <Projects />
         <Skills />
+        <Experience />
         <Process />
         <Testimonials />
         <Contact />
@@ -39,45 +41,20 @@ function Home() {
   )
 }
 
-// Reset scroll to top on route change (hash links on the home page are
-// untouched — those are native anchors, not router navigations).
-function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
-  return null
-}
-
 export default function App() {
   const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    // Reveal as soon as the DOM is parsed + a short brand-moment — NOT on
-    // window.load, which would wait for every image and font to finish.
-    const minDelay = new Promise((r) => setTimeout(r, 400))
-    const domReady =
-      document.readyState !== 'loading'
-        ? Promise.resolve()
-        : new Promise((r) =>
-            document.addEventListener('DOMContentLoaded', r, { once: true })
-          )
-    Promise.all([minDelay, domReady]).then(() => setLoading(false))
-  }, [])
 
   useEffect(() => {
     document.body.style.overflow = loading ? 'hidden' : ''
   }, [loading])
 
   return (
+    // framer-motion stays for the project preview mocks, the pricing page and
+    // the estimates tool; the portfolio's own motion is GSAP.
     <LazyMotion features={domAnimation} strict>
-      <AnimatePresence mode="wait">
-        {loading && <LoadingScreen key="loader" />}
-      </AnimatePresence>
-
-      <CursorGlow />
-      <BackgroundFX />
-      <ScrollToTop />
+      {loading && <Loader onDone={() => setLoading(false)} />}
+      <SmoothScroll />
+      <div className="k-grain" aria-hidden />
 
       <div className="relative z-10">
         <Navbar />
