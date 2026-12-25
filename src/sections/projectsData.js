@@ -10,6 +10,7 @@ import TimepaqPreview from './projects/TimepaqPreview.jsx'
 import BillingPreview from './projects/BillingPreview.jsx'
 import SmartXeroxPreview from './projects/SmartXeroxPreview.jsx'
 import PokiPreview from './projects/PokiPreview.jsx'
+import BuntyPreview from './projects/BuntyPreview.jsx'
 
 export const projects = [
   {
@@ -352,6 +353,43 @@ export const projects = [
     results: [
       { kpi: '1 engine', label: 'many businesses' },
       { kpi: 'Own number', label: 'per business' },
+      { kpi: 'In dev', label: 'not yet public' }
+    ]
+  },
+  {
+    n: '09',
+    name: 'Bunty Toys',
+    tagline: 'A toy store whose online stock stays in step with the shop counter.',
+    category: 'E-commerce + TallyPrime sync',
+    sector: 'E-commerce · Retail & TallyPrime',
+    year: '2026',
+    status: 'In development',
+    PreviewComponent: BuntyPreview,
+    features: [
+      'Inventory Ledger & Reservations',
+      'Razorpay + COD Checkout',
+      'GST Invoices',
+      'Admin & Store Settings',
+      'Tally Sync Agent'
+    ],
+    problem:
+      'A toy shop that runs its billing and stock in TallyPrime wanted to sell online — without the website overselling items already sold over the counter, and without exposing the shop’s Tally to the internet.',
+    solution:
+      'Built the storefront, admin and API around one inventory ledger: stock is reserved at checkout, orders are idempotent, Razorpay payments are confirmed by webhook and reconciliation (with COD as an option), GST invoice numbers are gap-free, and e-mails go through a durable outbox. A small agent on the shop PC talks to TallyPrime locally and syncs with the API using outbound signed requests only, so Tally is never reachable from the internet. The agent runs read-only until it is verified on the client’s Tally.',
+    technologies: [
+      'React',
+      'Vite',
+      'GSAP',
+      'Node.js',
+      'Express 5',
+      'Prisma',
+      'PostgreSQL',
+      'Razorpay',
+      'TallyPrime XML'
+    ],
+    results: [
+      { kpi: '1 ledger', label: 'for every stock change' },
+      { kpi: '0 inbound', label: 'ports into the shop' },
       { kpi: 'In dev', label: 'not yet public' }
     ]
   }
