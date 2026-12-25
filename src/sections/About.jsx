@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { gsap, SplitText } from '../lib/gsap.js'
 import { useScrollReveal } from '../hooks/useScrollReveal.js'
-import EyeTracker from '../components/EyeTracker.jsx'
 import './about.css'
 
 const facts = [
@@ -15,7 +14,6 @@ const tags = ['<dev/>', '5y+ shipping', 'React · Node', '4.9 / 5.0']
 
 export default function About() {
   const root = useRef(null)
-  const portrait = useRef(null)
 
   useScrollReveal(root, ({ q }) => {
     // Statement lights up word by word as it scrolls through the viewport
@@ -59,7 +57,7 @@ export default function About() {
         </p>
 
         <div className="about__grid">
-          <figure ref={portrait} className="about__portrait" data-clip>
+          <figure className="about__portrait" data-clip>
             <div className="about__frame" data-clip-inner>
               <div className="about__photo" data-speed="0.06">
                 <img
@@ -74,7 +72,6 @@ export default function About() {
                     e.currentTarget.src = '/kishoreNishaanth-profile-removebg-preview.png'
                   }}
                 />
-                <EyeTracker areaRef={portrait} />
               </div>
             </div>
             <span className="about__status">
