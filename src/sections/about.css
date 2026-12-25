@@ -41,17 +41,23 @@
     radial-gradient(ellipse 70% 55% at 50% 100%, rgba(212, 255, 58, 0.14), transparent 70%),
     var(--k-surface);
 }
-.about__frame img {
+/* The photo box (was on the <img>): the eye-tracking layers share it */
+.about__photo {
   position: absolute;
   inset: 6% 0 0 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top;
   filter: grayscale(1) contrast(1.05);
   transition: filter 0.9s var(--k-ease), transform 1.2s var(--k-ease);
 }
-.about__portrait:hover .about__frame img {
+.about__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.about__portrait:hover .about__photo {
   filter: grayscale(0) contrast(1);
 }
 .about__status {

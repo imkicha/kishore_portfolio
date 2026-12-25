@@ -1,0 +1,24 @@
+/* Sits exactly on top of the portrait <img> (same box, same cover/top fit) */
+.eyes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.eyes.is-active {
+  opacity: 1;
+}
+.eyes__eye,
+.eyes__layer {
+  position: absolute;
+  inset: 0;
+}
+.eyes__layer {
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+.eyes__iris {
+  will-change: transform;
+}
