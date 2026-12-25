@@ -57,13 +57,30 @@
   position: relative;
   z-index: 2;
   height: 100%;
-  display: flex;
+  display: grid;
   align-items: center;
   pointer-events: none;
 }
+/* both steps share one spot and swap in place */
 .welcome__copy {
+  grid-area: 1 / 1;
   max-width: min(46vw, 640px);
+  pointer-events: none; /* taps on empty space reach the portrait */
+}
+.welcome__copy > * {
   pointer-events: auto;
+}
+.welcome__step--2 {
+  opacity: 0;
+  visibility: hidden;
+}
+.welcome__role {
+  margin: 1.4rem 0 2.4rem;
+  font-family: var(--k-font-mono);
+  font-size: clamp(0.8rem, 1.1vw, 1rem);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--k-muted);
 }
 .welcome__eyebrow {
   display: inline-flex;
@@ -170,36 +187,31 @@
   user-select: none;
   -webkit-user-drag: none;
 }
-.welcome__photo--normal {
+.welcome__photo--next {
   opacity: 0;
   visibility: hidden;
 }
+.welcome--step-1 .welcome__figure {
+  cursor: pointer;
+}
 
-/* Pupil overlay: hidden at rest so the photo is shown untouched */
-.welcome-eyes {
+/* Neon-lime light sweep used between steps */
+.welcome__light {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  visibility: hidden;
-}
-.welcome-eyes.is-active {
-  visibility: visible;
-}
-
-.welcome__sweep {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
   z-index: 3;
-  height: 2px;
-  background: var(--k-accent);
-  box-shadow: 0 0 24px 2px rgba(212, 255, 58, 0.55);
-  transform: scaleX(0);
-  transform-origin: left;
   pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background: linear-gradient(
+    105deg,
+    rgba(212, 255, 58, 0) 35%,
+    rgba(212, 255, 58, 0.1) 45%,
+    rgba(212, 255, 58, 0.28) 50%,
+    rgba(212, 255, 58, 0.1) 55%,
+    rgba(212, 255, 58, 0) 65%
+  );
+  mix-blend-mode: screen;
 }
 
 /* Tablet */
@@ -236,8 +248,13 @@
     margin: 1rem 0 0;
     font-size: 1.05rem;
   }
-  .welcome__copy > .welcome__reveal:last-child {
+  .welcome__action {
     margin-top: auto;
+  }
+  .welcome__role {
+    margin: 1rem 0 0;
+    font-size: 0.78rem;
+    letter-spacing: 0.24em;
   }
   .welcome__cta {
     width: 100%;
