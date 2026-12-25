@@ -1,13 +1,15 @@
-/* Sits exactly on top of the portrait <img> (same box, same cover/top fit) */
+/* Sits exactly on top of the portrait <img> (same box, same cover/top fit).
+   Hidden at rest; shown instantly once the eyes leave centre — at zero
+   offset the layers match the photo, so there is no visible switch and no
+   cross-fade ghosting. */
 .eyes {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s ease;
+  visibility: hidden;
 }
 .eyes.is-active {
-  opacity: 1;
+  visibility: visible;
 }
 .eyes__eye,
 .eyes__layer {
@@ -19,6 +21,6 @@
   background-position: center top;
   background-repeat: no-repeat;
 }
-.eyes__iris {
+.eyes__moving {
   will-change: transform;
 }
