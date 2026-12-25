@@ -1,7 +1,8 @@
 import { useState, useEffect, lazy, Suspense } from 'react'
 import { LazyMotion, domAnimation } from 'framer-motion'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import Loader from './components/Loader.jsx'
+import Welcome from './components/Welcome.jsx'
 import SmoothScroll from './components/SmoothScroll.jsx'
 import Navbar from './components/Navbar.jsx'
 import Hero from './sections/Hero.jsx'
@@ -43,6 +44,10 @@ function Home() {
 
 export default function App() {
   const [loading, setLoading] = useState(true)
+  // The interactive welcome screen greets visitors on the home page. Deep links
+  // (/#work) and other routes keep the short loader so they land straight away.
+  const { pathname } = useLocation()
+  const [intro] = useState(() => (pathname === '/' && !window.location.hash ? 'welcome' : 'loader'))
 
   useEffect(() => {
     document.body.style.overflow = loading ? 'hidden' : ''
@@ -52,11 +57,17 @@ export default function App() {
     // framer-motion stays for the project preview mocks, the pricing page and
     // the estimates tool; the portfolio's own motion is GSAP.
     <LazyMotion features={domAnimation} strict>
-      {loading && <Loader onDone={() => setLoading(false)} />}
+      {loading &&
+        (intro === 'welcome' ? (
+          <Welcome onDone={() => setLoading(false)} />
+        ) : (
+          <Loader onDone={() => setLoading(false)} />
+        ))}
       <SmoothScroll />
       <div className="k-grain" aria-hidden />
 
-      <div className="relative z-10">
+      {/* inert while the intro covers the page, so focus stays on the intro */}
+      <div className="relative z-10" inert={loading ? '' : undefined}>
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
